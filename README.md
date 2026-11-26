@@ -132,3 +132,22 @@ Scan inclusivo de 2^20 y 2^24 enteros `long` con cuatro algoritmos: secuencial, 
 ```bash
 dotnet run -c Release --project ScanParalelo
 ```
+
+---
+
+# Práctica de Laboratorio 6: Multiplicación de Matrices Paralela por Bloques
+
+Carpeta: [`MultiplicacionMatrices`](MultiplicacionMatrices/MultiplicacionMatrices.cs)
+
+C = A x B con matrices `double` de 1024 x 1024 (o 2048 x 2048 pasando el tamaño como argumento):
+
+1. **Secuencial clásica** (i-j-k).
+2. **Paralela clásica:** `Parallel.For` sobre las filas de C.
+3. **Paralela por bloques** B = 64 y B = 128: `Parallel.For` reparte los bloques de C; los bloques internos se recorren en secuencia para que quepan en la caché.
+
+Además se mide el algoritmo por bloques con un solo hilo para separar el efecto de la caché del efecto del paralelismo. Cada versión se valida contra la secuencial con tolerancia 1e-9.
+
+```bash
+dotnet run -c Release --project MultiplicacionMatrices
+dotnet run -c Release --project MultiplicacionMatrices -- 2048
+```

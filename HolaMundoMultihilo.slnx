@@ -6,4 +6,5 @@
   <Project Path="TransposicionMatrices/TransposicionMatrices.csproj" />
   <Project Path="ReduccionParalela/ReduccionParalela.csproj" />
   <Project Path="ScanParalelo/ScanParalelo.csproj" />
+  <Project Path="MultiplicacionMatrices/MultiplicacionMatrices.csproj" />
 </Solution>
